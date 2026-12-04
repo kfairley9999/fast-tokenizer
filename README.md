@@ -205,6 +205,10 @@ data/corpora/                 Project Gutenberg texts
 benchmarks/                   measured results and throughput.png
 ```
 
+## Tech stack
+
+Rust (rayon, rustc-hash), Python bindings with PyO3 and maturin. Tests: cargo test and pytest (parity against tiktoken).
+
 ## License
 
 MIT. See [LICENSE](LICENSE). The GPT-2 vocabulary and merge file are the files tiktoken pins for the `gpt2` encoding; their hashes and the Gutenberg sources are listed in [`data/SOURCES.md`](data/SOURCES.md).
