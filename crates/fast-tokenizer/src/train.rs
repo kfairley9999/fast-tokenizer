@@ -132,9 +132,8 @@ fn add_pretokens<'a>(text: &'a str, counts: &mut FxHashMap<&'a str, u64>) {
 
 fn initial_bytes(byte_map: &ByteMap) -> Vec<Vec<u8>> {
     let mut id_to_bytes = vec![Vec::new(); 256];
-    for byte in 0..256 {
-        let id = byte_map.byte_to_id[byte] as usize;
-        id_to_bytes[id] = vec![byte as u8];
+    for (byte, &id) in byte_map.byte_to_id.iter().enumerate() {
+        id_to_bytes[id as usize] = vec![byte as u8];
     }
     debug_assert!(id_to_bytes.iter().all(|bytes| bytes.len() == 1));
     id_to_bytes
